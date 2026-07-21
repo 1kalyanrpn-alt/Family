@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyLife Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <section id="profileScreen" class="screen profile-screen">
+    <div class="logo">MYLIFE <span>HUB</span></div>
+    <div class="profile-wrap">
+      <h1>Who's using MyLife Hub?</h1>
+      <p>No PIN required. Choose a family profile.</p>
+      <div id="profileGrid" class="profile-grid"></div>
+      <button id="addProfileBtn" class="outline-btn">+ Add profile</button>
+    </div>
+  </section>
+
+  <section id="appScreen" class="screen hidden">
+    <header class="topbar">
+      <div class="logo small">MYLIFE <span>HUB</span></div>
+      <nav id="navTabs">
+        <button class="tab active" data-view="dashboard">Home</button>
+        <button class="tab" data-view="movies">Movies</button>
+        <button class="tab" data-view="songs">Songs</button>
+        <button class="tab" data-view="investments">Investments</button>
+        <button class="tab" data-view="subscriptions">Subscriptions</button>
+        <button class="tab" data-view="utilities">Utilities</button>
+        <button class="tab" data-view="bank_accounts">Bank Accounts</button>
+        <button class="tab" data-view="birthdays">Birthdays</button>
+      </nav>
+      <div class="top-actions">
+        <span id="syncStatus">Connecting…</span>
+        <button id="switchProfileBtn" class="profile-pill"></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">SHARED FAMILY DASHBOARD</p>
+        <h2 id="heroTitle">Welcome</h2>
+        <p>One shared place for family information. Changes made on one device appear on the others.</p>
+        <button id="heroAddBtn" class="primary-btn">+ Add item</button>
+      </div>
+    </section>
+
+    <main class="content">
+      <div class="section-head">
+        <div>
+          <p id="sectionEyebrow" class="eyebrow">OVERVIEW</p>
+          <h2 id="sectionTitle">Your household at a glance</h2>
+        </div>
+        <button id="sectionAddBtn" class="primary-btn">+ Add item</button>
+      </div>
+
+      <section id="dashboardView">
+        <div id="statsGrid" class="stats-grid"></div>
+        <h3>Recently added</h3>
+        <div id="recentGrid" class="card-grid"></div>
+      </section>
+
+      <section id="categoryView" class="hidden">
+        <div id="recordGrid" class="card-grid"></div>
+        <div id="emptyState" class="empty hidden">
+          <h3>No items yet</h3>
+          <p>Add one. It will be stored in Supabase and visible on every connected device.</p>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <dialog id="recordDialog">
+    <form id="recordForm" method="dialog">
+      <div class="dialog-head">
+        <h2 id="recordDialogTitle">Add item</h2>
+        <button type="button" data-close="recordDialog">×</button>
+      </div>
+      <input type="hidden" id="recordId">
+      <label>Title<input id="recordTitle" required maxlength="120"></label>
+      <label>Details<textarea id="recordDetails" rows="4"></textarea></label>
+      <div class="two-col">
+        <label>Amount<input id="recordAmount" type="number" step="0.01" min="0"></label>
+        <label>Date<input id="recordDate" type="date"></label>
+      </div>
+      <label>Image URL<input id="recordImage" type="url" placeholder="https://..."></label>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" data-close="recordDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog">
+    <form id="profileForm" method="dialog">
+      <div class="dialog-head">
+        <h2>Add profile</h2>
+        <button type="button" data-close="profileDialog">×</button>
+      </div>
+      <label>Name<input id="profileName" required maxlength="60"></label>
+      <label>Role
+        <select id="profileRole">
+          <option>Family member</option>
+          <option>Parent</option>
+          <option>Admin</option>
+        </select>
+      </label>
+      <label>Avatar colour<input id="profileColor" type="color" value="#e50914"></label>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" data-close="profileDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
